@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="ClaimGuard Smart API Security &amp; QA Suite" verbose="1">
+    <listeners>
+        <listener class-name="com.claimguard.qa.triage.AutoJiraBugListener"/>
+    </listeners>
+
+    <test name="API Security, E2E Chaining, Boundary &amp; Auto-Jira Triage">
+        <classes>
+            <class name="com.claimguard.qa.tests.AuthAndTokenSecurityTest"/>
+            <class name="com.claimguard.qa.tests.RbacAndBolaSecurityTest"/>
+            <class name="com.claimguard.qa.tests.ClaimCrudChainingE2ETest"/>
+            <class name="com.claimguard.qa.tests.NegativeAndBoundaryValidationTest"/>
+            <class name="com.claimguard.qa.tests.AutoJiraBugTriageUnitTest"/>
+        </classes>
+    </test>
+</suite>

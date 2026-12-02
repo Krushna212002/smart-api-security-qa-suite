@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LoginResponse",
+  "type": "object",
+  "required": ["token", "tokenType", "expiresInSeconds", "user"],
+  "properties": {
+    "token": { "type": "string", "minLength": 20 },
+    "tokenType": { "type": "string", "enum": ["Bearer"] },
+    "expiresInSeconds": { "type": "integer", "minimum": 1 },
+    "user": {
+      "type": "object",
+      "required": ["id", "name", "email", "role"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "email": { "type": "string", "minLength": 3 },
+        "role": { "type": "string", "enum": ["ADMIN", "CUSTOMER"] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

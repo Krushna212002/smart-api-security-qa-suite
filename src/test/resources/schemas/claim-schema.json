@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "ClaimDto",
+  "type": "object",
+  "required": [
+    "claimId",
+    "policyId",
+    "userId",
+    "claimType",
+    "amountInr",
+    "currency",
+    "hospitalOrVendor",
+    "description",
+    "status",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "claimId": { "type": "string", "pattern": "^CLM-[0-9]+$" },
+    "policyId": { "type": "string", "pattern": "^POL-[0-9]+$" },
+    "userId": { "type": "string", "minLength": 1 },
+    "claimType": { "type": "string", "minLength": 1 },
+    "amountInr": { "type": "number", "minimum": 0, "exclusiveMinimum": true },
+    "currency": { "type": "string", "enum": ["INR"] },
+    "hospitalOrVendor": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["SUBMITTED", "APPROVED", "REJECTED"] },
+    "reviewerNotes": { "type": ["string", "null"] },
+    "createdAt": { "type": "string", "minLength": 10 },
+    "updatedAt": { "type": "string", "minLength": 10 }
+  },
+  "additionalProperties": false
+}

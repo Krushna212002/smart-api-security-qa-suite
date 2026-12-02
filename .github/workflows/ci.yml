@@ -1,0 +1,92 @@
+name: ClaimGuard API Security, Performance & Auto-Jira CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  security-qa-and-performance:
+    name: Security Tests, 50-VU k6 Load & Allure Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Run REST Assured Security & E2E Test Suite
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-2.5-flash
+        run: mvn -B clean test
+
+      - name: Setup k6 Load Testing CLI
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run 50-User k6 Load Test against Embedded ClaimGuard API
+        shell: bash
+        run: |
+          mkdir -p target
+          mvn -B -q test-compile exec:java > target/api-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true; wait $SERVER_PID 2>/dev/null || true' EXIT
+
+          echo "Waiting for ClaimGuard API Server on http://localhost:8086/api/v1/health..."
+          READY=0
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:8086/api/v1/health > /dev/null; then
+              READY=1
+              break
+            fi
+            sleep 1
+          done
+
+          if [ "$READY" -ne 1 ]; then
+            echo "ClaimGuard API Server failed to start within 30s"
+            cat target/api-server.log || true
+            exit 1
+          fi
+
+          k6 run performance/k6-load-test.js
+          if [ -f target/k6-summary.md ]; then
+            cat target/k6-summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Generate Allure Report
+        if: always()
+        run: mvn -B allure:report
+
+      - name: Upload Test, k6 & Auto-Jira Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: claimguard-qa-artifacts
+          path: |
+            target/jira-bug-reports/
+            target/k6-summary.json
+            target/k6-summary.md
+            target/site/allure-maven-plugin/
+          if-no-files-found: ignore
+
+      - name: Deploy Allure Report to GitHub Pages
+        if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: target/site/allure-maven-plugin
+          publish_branch: gh-pages
+          keep_files: false

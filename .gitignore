@@ -1,0 +1,9 @@
+target/
+.allure/
+.idea/
+*.iml
+*.log
+*.bat
+.DS_Store
+allure-results/
+allure-report/

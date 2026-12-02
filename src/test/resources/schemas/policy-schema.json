@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PolicyDto",
+  "type": "object",
+  "required": [
+    "policyId",
+    "ownerUserId",
+    "holderName",
+    "planName",
+    "coverageLimitInr",
+    "currency",
+    "status"
+  ],
+  "properties": {
+    "policyId": { "type": "string", "pattern": "^POL-[0-9]+$" },
+    "ownerUserId": { "type": "string", "minLength": 1 },
+    "holderName": { "type": "string", "minLength": 1 },
+    "planName": { "type": "string", "minLength": 1 },
+    "coverageLimitInr": { "type": "number", "minimum": 0 },
+    "currency": { "type": "string", "enum": ["INR"] },
+    "status": { "type": "string", "enum": ["ACTIVE", "LAPSED"] }
+  },
+  "additionalProperties": false
+}
