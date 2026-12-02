@@ -1,0 +1,28 @@
+<div>PATCH to http://localhost:8086/api/v1/claims/CLM-1003/decision</div>
+
+    <h4>Body</h4>
+    <div>
+    <pre class="preformated-text">
+{
+    &quot;decision&quot;: &quot;APPROVED&quot;,
+    &quot;reviewerNotes&quot;: &quot;Self-approval privilege escalation attempt&quot;
+}    </pre>
+    </div>
+
+    <h4>Headers</h4>
+    <div>
+            <div>Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJVU1ItQ1VTVC0wMSIsIm5hbWUiOiJBdGhhcnZhIEt1bGthcm5pIiwiZW1haWwiOiJhdGhhcnZhQGNsYWltZ3VhcmQudGVzdCIsInJvbGUiOiJDVVNUT01FUiIsImlhdCI6MTc5NjIzNDk0MSwiZXhwIjoxNzk2MjM4NTQxfQ.pEfLLEABeCI8rzFkDbgfkPIgSzvuJVEyX-yI6K_STVk</div>
+            <div>Accept: application/json, application/javascript, text/javascript, text/json</div>
+            <div>Content-Type: application/json</div>
+    </div>
+
+
+
+    <h4>Curl</h4>
+    <div>
+        curl -v -X PATCH &#39;http://localhost:8086/api/v1/claims/CLM-1003/decision&#39; -H &#39;Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJVU1ItQ1VTVC0wMSIsIm5hbWUiOiJBdGhhcnZhIEt1bGthcm5pIiwiZW1haWwiOiJhdGhhcnZhQGNsYWltZ3VhcmQudGVzdCIsInJvbGUiOiJDVVNUT01FUiIsImlhdCI6MTc5NjIzNDk0MSwiZXhwIjoxNzk2MjM4NTQxfQ.pEfLLEABeCI8rzFkDbgfkPIgSzvuJVEyX-yI6K_STVk&#39; -H &#39;Accept: application/json, application/javascript, text/javascript, text/json&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;decision&quot;: &quot;APPROVED&quot;,
+    &quot;reviewerNotes&quot;: &quot;Self-approval privilege escalation attempt&quot;
+}&#39;
+    </div>
+

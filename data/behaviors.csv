@@ -1,0 +1,6 @@
+"Epic","Feature","Story","FAILED","BROKEN","PASSED","SKIPPED","UNKNOWN"
+"ClaimGuard API Security","Authentication & JWT Token Integrity","","0","0","7","0","0"
+"ClaimGuard API Security","RBAC & BOLA/IDOR Authorization Controls","","0","0","6","0","0"
+"ClaimGuard Input & Business Validation","Boundary, Negative & State Transition Checks","","0","0","7","0","0"
+"AI-Driven Failure Triage","Auto-Jira Bug Report Generation","","0","0","1","0","0"
+"ClaimGuard Core Business Flows","End-to-End Claim CRUD Chaining","","0","0","1","0","0"
