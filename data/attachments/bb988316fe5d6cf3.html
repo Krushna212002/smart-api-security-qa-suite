@@ -1,0 +1,28 @@
+<div>PUT to http://localhost:8086/api/v1/claims/CLM-1003</div>
+
+    <h4>Body</h4>
+    <div>
+    <pre class="preformated-text">
+{
+    &quot;amountInr&quot;: 72500.00,
+    &quot;description&quot;: &quot;Cataract procedure plus post-op lens package&quot;
+}    </pre>
+    </div>
+
+    <h4>Headers</h4>
+    <div>
+            <div>Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJVU1ItQ1VTVC0wMSIsIm5hbWUiOiJBdGhhcnZhIEt1bGthcm5pIiwiZW1haWwiOiJhdGhhcnZhQGNsYWltZ3VhcmQudGVzdCIsInJvbGUiOiJDVVNUT01FUiIsImlhdCI6MTc5NjMyMjMyOSwiZXhwIjoxNzk2MzI1OTI5fQ.CZ7m3S47xbVVHSCIp-RUYfTlD-a7JXqipI1Ivr9CgU4</div>
+            <div>Accept: application/json, application/javascript, text/javascript, text/json</div>
+            <div>Content-Type: application/json</div>
+    </div>
+
+
+
+    <h4>Curl</h4>
+    <div>
+        curl -v -X PUT &#39;http://localhost:8086/api/v1/claims/CLM-1003&#39; -H &#39;Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJVU1ItQ1VTVC0wMSIsIm5hbWUiOiJBdGhhcnZhIEt1bGthcm5pIiwiZW1haWwiOiJhdGhhcnZhQGNsYWltZ3VhcmQudGVzdCIsInJvbGUiOiJDVVNUT01FUiIsImlhdCI6MTc5NjMyMjMyOSwiZXhwIjoxNzk2MzI1OTI5fQ.CZ7m3S47xbVVHSCIp-RUYfTlD-a7JXqipI1Ivr9CgU4&#39; -H &#39;Accept: application/json, application/javascript, text/javascript, text/json&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;amountInr&quot;: 72500.00,
+    &quot;description&quot;: &quot;Cataract procedure plus post-op lens package&quot;
+}&#39;
+    </div>
+
